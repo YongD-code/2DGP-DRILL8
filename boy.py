@@ -29,6 +29,7 @@ def a_down(e):
 
 def a_up(e):
     return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_a
+
 class AutoRun:
 
     def __init__(self, boy):
@@ -44,6 +45,8 @@ class AutoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
+        self.boy.x += self.boy.dir * 10
+
         if get_time() - self.boy.wait_start_time > 5.0:
             self.boy.state_machine .handle_state_event(('AUTO_TIME_OUT', 0))
 
@@ -139,7 +142,7 @@ class Boy:
                 self.SLEEP : {space_down: self.IDLE},
                 self.IDLE : {right_down : self.RUN,left_down : self.RUN,right_up:self.RUN,left_up : self.RUN,time_out : self.SLEEP},
                 self.RUN : {right_up:self.IDLE,left_up:self.IDLE, right_down:self.IDLE, left_down:self.IDLE},
-                self.AutoRun : {a_down:self.AutoRun, a_up:self.IDLE, auto_time_out:self.IDLE}
+                self.AutoRun : {a_down:self.AutoRun, a_up:self.AutoRun, auto_time_out:self.IDLE}
             }
         )
 
