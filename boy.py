@@ -9,6 +9,9 @@ def space_down(e): #e가 space key input 인가를 확인 T/F
 def time_out(e):
     return e[0] == 'TIME_OUT'
 
+def auto_time_out(e):
+    return e[0] == 'AUTO_TIME_OUT'
+
 def right_down(e):
     return e[0] == 'INPUT' and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_RIGHT
 
@@ -135,7 +138,8 @@ class Boy:
             {
                 self.SLEEP : {space_down: self.IDLE},
                 self.IDLE : {right_down : self.RUN,left_down : self.RUN,right_up:self.RUN,left_up : self.RUN,time_out : self.SLEEP},
-                self.RUN : {right_up:self.IDLE,left_up:self.IDLE, right_down:self.IDLE, left_down:self.IDLE}
+                self.RUN : {right_up:self.IDLE,left_up:self.IDLE, right_down:self.IDLE, left_down:self.IDLE},
+                self.AutoRun : {a_down:self.AutoRun, a_up:self.IDLE, auto_time_out:self.IDLE}
             }
         )
 
