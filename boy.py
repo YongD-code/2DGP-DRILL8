@@ -45,9 +45,9 @@ class AutoRun:
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 10
 
-        if self.boy.x > 800:
+        if self.boy.x > 730:
             self.boy.dir = self.boy.face_dir = -1
-        elif self.boy.x < 0:
+        elif self.boy.x < 70:
             self.boy.dir = self.boy.face_dir = 1
         else: self.boy.dir = self.boy.face_dir
 
