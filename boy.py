@@ -36,8 +36,12 @@ class AutoRun:
         self.boy = boy
 
     def enter(self,e):
-        if a_down(e) or a_up(e):
-            self.boy.dir = self.boy.face_dir = 1
+        if a_down(e):
+            if self.boy.x > 800:
+                self.boy.dir = self.boy.face_dir = -1
+            elif self.boy.x < 0:
+                self.boy.dir = self.boy.face_dir = 1
+            else: self.boy.dir = self.boy.face_dir
         self.boy.wait_start_time = get_time()
 
     def exit(self,e):
@@ -140,9 +144,9 @@ class Boy:
             self.IDLE,
             {
                 self.SLEEP : {space_down: self.IDLE},
-                self.IDLE : {right_down : self.RUN,left_down : self.RUN,right_up:self.RUN,left_up : self.RUN,time_out : self.SLEEP},
-                self.RUN : {right_up:self.IDLE,left_up:self.IDLE, right_down:self.IDLE, left_down:self.IDLE},
-                self.AutoRun : {a_down:self.AutoRun, a_up:self.AutoRun, auto_time_out:self.IDLE}
+                self.IDLE : {right_down : self.RUN,left_down : self.RUN,right_up:self.RUN,left_up : self.RUN,time_out : self.SLEEP, a_down:self.AutoRun},
+                self.RUN : {right_up:self.IDLE,left_up:self.IDLE, right_down:self.IDLE, left_down:self.IDLE, a_down:self.AutoRun},
+                self.AutoRun : {a_down:self.AutoRun, a_up:self.AutoRun, right_up:self.RUN,right_down:self.RUN,left_up:self.RUN,left_down:self.RUN, auto_time_out:self.IDLE}
             }
         )
 
