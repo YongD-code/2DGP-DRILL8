@@ -36,7 +36,8 @@ class AutoRun:
         self.boy = boy
 
     def enter(self,e):
-        self.boy.wait_start_time = get_time()
+        if self.boy.state_machine.cur_state != self.boy.AutoRun:
+            self.boy.wait_start_time = get_time()
 
     def exit(self,e):
         pass
