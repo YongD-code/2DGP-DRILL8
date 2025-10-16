@@ -56,9 +56,9 @@ class AutoRun:
 
     def draw(self):
         if self.boy.face_dir == 1: # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x*3, self.boy.y*3)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y+70,self.boy.w*3,self.boy.h*3)
         else: # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x*3, self.boy.y*3)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y+70,self.boy.w*3,self.boy.h*3)
 
 class Run:
 
@@ -134,6 +134,8 @@ class Boy:
         self.frame = 0
         self.face_dir = 1
         self.dir = 0
+        self.w = 100
+        self.h = 100
         self.image = load_image('animation_sheet.png')
 
         self.IDLE = Idle(self)
