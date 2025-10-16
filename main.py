@@ -1,3 +1,4 @@
+#2022184010 김용현
 from pico2d import *
 from boy import Boy
 from grass import Grass
