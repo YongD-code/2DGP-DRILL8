@@ -36,12 +36,6 @@ class AutoRun:
         self.boy = boy
 
     def enter(self,e):
-        if a_down(e):
-            if self.boy.x > 800:
-                self.boy.dir = self.boy.face_dir = -1
-            elif self.boy.x < 0:
-                self.boy.dir = self.boy.face_dir = 1
-            else: self.boy.dir = self.boy.face_dir
         self.boy.wait_start_time = get_time()
 
     def exit(self,e):
@@ -50,6 +44,12 @@ class AutoRun:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 10
+
+        if self.boy.x > 800:
+            self.boy.dir = self.boy.face_dir = -1
+        elif self.boy.x < 0:
+            self.boy.dir = self.boy.face_dir = 1
+        else: self.boy.dir = self.boy.face_dir
 
         if get_time() - self.boy.wait_start_time > 5.0:
             self.boy.state_machine .handle_state_event(('AUTO_TIME_OUT', 0))
